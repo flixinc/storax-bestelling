@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storax Bestelformulier</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#0090d4;--darker:#080b10;--panel:#131920;--border:#1e2d3d;--text:#c8d6e0;--muted:#5a7080;--accent:#00c4ff;--green:#00d68f;--orange:#ff8c42;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--darker);color:var(--text);font-family:'Barlow',sans-serif;font-weight:300;min-height:100vh;
+    background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,144,212,.12) 0%,transparent 60%),
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(30,45,61,.3) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(30,45,61,.2) 40px);}
+  header{background:rgba(13,17,23,.95);border-bottom:1px solid var(--border);padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+  .logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;}
+  .logo span{color:var(--muted);font-weight:400;font-size:13px;letter-spacing:2px;display:block;margin-top:-4px;}
+  .header-right{display:flex;align-items:center;gap:20px;font-size:13px;color:var(--muted);}
+  .order-badge{background:var(--blue);color:#fff;padding:4px 12px;border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;}
+  main{max-width:1100px;margin:0 auto;padding:40px 24px 80px;}
+  .page-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:48px;letter-spacing:2px;text-transform:uppercase;color:#fff;line-height:1;margin-bottom:6px;}
+  .page-title span{color:var(--accent);}
+  .page-sub{color:var(--muted);font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:40px;}
+  .section-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-bottom:40px;}
+
+  /* Card */
+  .product-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:20px;transition:all .2s;position:relative;overflow:hidden;}
+  .product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .2s;}
+  .product-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,144,212,.15);}
+  .product-card:hover::before,.product-card.favorite::before{opacity:.6;}
+  .product-card.favorite{border-color:rgba(0,198,255,.3);}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+  .product-type{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:500;}
+  .fav-badge{background:rgba(0,198,255,.1);border:1px solid rgba(0,198,255,.3);color:var(--accent);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border-radius:3px;font-weight:700;}
+  .product-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;color:#fff;margin-bottom:4px;letter-spacing:1px;}
+  .product-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;}
+  .specs-row{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
+  .spec{display:flex;flex-direction:column;gap:2px;}
+  .spec-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+  .spec-value{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;color:#fff;}
+
+  /* Qty */
+  .qty-row{display:flex;align-items:center;gap:12px;}
+  .qty-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);flex:1;}
+  .qty-ctrl{display:flex;align-items:center;background:var(--darker);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+  .qty-btn{width:34px;height:34px;border:none;background:none;color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s;font-family:'Barlow Condensed',sans-serif;font-weight:700;}
+  .qty-btn:hover{background:var(--blue);color:#fff;}
+  .qty-input{width:52px;height:34px;border:none;background:none;color:#fff;text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;border-left:1px solid var(--border);border-right:1px solid var(--border);}
+  .qty-input:focus{outline:none;background:rgba(0,144,212,.1);}
+  .qty-unit{padding:0 10px;font-size:11px;color:var(--muted);letter-spacing:1px;}
+
+  /* Chips */
+  .chip-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+  .chip-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:6px;}
+  .size-chip,.color-chip{padding:4px 12px;border:1px solid var(--border);border-radius:4px;font-size:12px;font-family:'Barlow Condensed',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;background:var(--darker);color:var(--text);user-select:none;}
+  .color-chip{padding:4px 10px;font-size:11px;color:var(--muted);}
+  .size-chip:hover,.size-chip.active{border-color:var(--blue);color:#fff;background:rgba(0,144,212,.15);}
+  .color-chip:hover,.color-chip.active{border-color:var(--accent);color:var(--accent);background:rgba(0,196,255,.08);}
+  .rand-chip{padding:4px 12px;border:1px solid var(--border);border-radius:4px;font-size:11px;font-family:'Barlow Condensed',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;background:var(--darker);color:var(--muted);user-select:none;}
+  .rand-chip:hover,.rand-chip.active{border-color:var(--orange);color:var(--orange);background:rgba(255,140,66,.08);}
+
+  /* Custom size */
+  .custom-size-wrap{display:none;margin-top:10px;}
+  .custom-size-wrap.visible{display:block;}
+  .custom-size-row{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;}
+  .custom-size-field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:90px;}
+  .custom-size-fieldlabel{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);}
+  .custom-size-dim-sep{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--muted);padding-bottom:8px;flex-shrink:0;}
+  .custom-size-input{background:rgba(0,144,212,.08);border:1px solid var(--blue);border-radius:6px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;padding:7px 12px;width:100%;transition:box-shadow .2s;}
+  .custom-size-input:focus{outline:none;box-shadow:0 0 0 3px rgba(0,144,212,.25);}
+  .custom-size-input::placeholder{color:var(--muted);font-weight:400;font-size:12px;}
+
+  /* Plate draft qty row */
+  .draft-qty-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+  .draft-qty-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+
+  /* Add to order button */
+  .btn-add-to-order{width:100%;margin-top:14px;padding:10px 16px;background:var(--blue);color:#fff;border:none;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .btn-add-to-order:hover{background:var(--accent);box-shadow:0 4px 16px rgba(0,144,212,.35);transform:translateY(-1px);}
+
+  /* Committed rows list inside card */
+  .committed-rows{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+  .committed-rows-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .committed-rows-label::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);}
+  .committed-row{display:flex;align-items:flex-start;justify-content:space-between;padding:7px 10px;background:rgba(0,214,143,.05);border:1px solid rgba(0,214,143,.15);border-radius:5px;margin-bottom:6px;animation:slideIn .18s ease;}
+  @keyframes slideIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  .committed-row-info{flex:1;}
+  .committed-row-size{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:#fff;letter-spacing:.5px;}
+  .committed-row-detail{font-size:11px;color:var(--muted);margin-top:2px;}
+  .committed-row-right{display:flex;align-items:center;gap:8px;margin-left:10px;}
+  .committed-row-qty{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:var(--green);white-space:nowrap;}
+  .committed-row-del{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:2px 5px;border-radius:3px;transition:all .15s;line-height:1;}
+  .committed-row-del:hover{color:#ff4d4d;background:rgba(255,77,77,.1);}
+
+  /* Notes */
+  .notes-section{margin-bottom:40px;}
+  .notes-input{width:100%;background:var(--panel);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;padding:14px 16px;resize:vertical;min-height:80px;transition:border-color .2s;}
+  .notes-input:focus{outline:none;border-color:var(--blue);}
+  .notes-input::placeholder{color:var(--muted);}
+
+  /* Summary */
+  .order-summary{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:24px;margin-top:32px;}
+  .summary-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+  .summary-items{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;min-height:32px;}
+  .summary-item{display:flex;align-items:flex-start;justify-content:space-between;padding:8px 12px;background:var(--darker);border-radius:5px;border:1px solid var(--border);animation:slideIn .2s ease;}
+  .summary-item-name{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;color:#fff;}
+  .summary-item-detail{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.6;}
+  .summary-item-qty{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--accent);white-space:nowrap;margin-left:12px;}
+  .empty-msg{color:var(--muted);font-size:13px;font-style:italic;padding:8px 0;}
+  .summary-actions{display:flex;gap:12px;}
+  .btn-primary{flex:1;padding:14px 24px;background:var(--blue);color:#fff;border:none;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+  .btn-primary:hover{background:var(--accent);box-shadow:0 4px 20px rgba(0,144,212,.4);transform:translateY(-1px);}
+  .btn-secondary{padding:14px 20px;background:none;color:var(--muted);border:1px solid var(--border);border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+  .btn-secondary:hover{border-color:var(--muted);color:var(--text);}
+
+  /* Toast */
+  .toast{position:fixed;bottom:30px;right:30px;background:var(--green);color:#000;padding:14px 20px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;letter-spacing:1px;z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;}
+  .toast.show{transform:translateY(0);opacity:1;}
+
+  /* Modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s;}
+  .modal-overlay.open{opacity:1;pointer-events:all;}
+  .modal{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:32px;max-width:560px;width:100%;transform:scale(.95);transition:transform .25s;}
+  .modal-overlay.open .modal{transform:scale(1);}
+  .modal-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:4px;}
+  .modal-sub{color:var(--green);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;}
+  .modal-content{background:var(--darker);border-radius:8px;padding:16px;margin-bottom:20px;line-height:1.7;color:var(--text);white-space:pre-wrap;font-family:'Barlow Condensed',sans-serif;font-size:14px;letter-spacing:.3px;border:1px solid var(--border);max-height:340px;overflow-y:auto;}
+  .modal-actions{display:flex;gap:12px;}
+  .btn-copy,.btn-close{flex:1;padding:12px;background:var(--darker);border:1px solid var(--border);color:var(--text);border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+  .btn-copy:hover,.btn-close:hover{border-color:var(--blue);color:#fff;}
+  .btn-email{flex:1;padding:12px;background:var(--blue);border:none;color:#fff;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;text-decoration:none;display:flex;align-items:center;justify-content:center;}
+  .btn-email:hover{background:var(--accent);}
+
+  /* Field */
+  .field-group{display:flex;flex-direction:column;gap:6px;}
+  .field-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .field-input{background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;padding:10px 12px;transition:border-color .2s;}
+  .field-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,144,212,.1);}
+  .field-input::placeholder{color:var(--muted);}
+
+  @media(max-width:600px){
+    .products-grid{grid-template-columns:1fr;}
+    main{padding:24px 16px 80px;}
+    header{padding:0 20px;}
+    .page-title{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">STORAX <span>Bestelformulier</span></div>
+  <div class="header-right">
+    <span>storax@storax.nl</span>
+    <span class="order-badge" id="itemCount">0 items</span>
+  </div>
+</header>
+
+<main>
+  <h1 class="page-title">Nieuwe <span>Bestelling</span></h1>
+  <p class="page-sub">Muurbescherming &middot; Hoekbeschermers &middot; Acrovyn</p>
+
+  <div class="section-label">Project</div>
+  <div style="margin-bottom:32px;max-width:400px;">
+    <div class="field-group">
+      <label class="field-label">Projectnaam</label>
+      <input class="field-input" id="projectNaam" type="text" placeholder="bijv. Prinsenstichting - Karpaten">
+    </div>
+  </div>
+
+  <div class="section-label">Favorieten</div>
+  <div class="products-grid" id="favGrid"></div>
+
+  <div class="section-label">Overige producten</div>
+  <div class="products-grid" id="otherGrid"></div>
+
+  <div class="section-label">Opmerkingen</div>
+  <div class="notes-section">
+    <textarea class="notes-input" id="opmerkingen" placeholder="Extra wensen, leveringsadres..."></textarea>
+  </div>
+
+  <div class="order-summary">
+    <div class="summary-title">
+      Besteloverzicht
+      <span style="font-size:12px;color:var(--muted);font-weight:400;" id="summaryDate"></span>
+    </div>
+    <div class="summary-items" id="summaryItems">
+      <p class="empty-msg">Nog geen producten geselecteerd...</p>
+    </div>
+    <div class="summary-actions">
+      <button class="btn-secondary" onclick="resetAll()">Leegmaken</button>
+      <button class="btn-primary" onclick="openModal()">Bestelling Plaatsen</button>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title">Bestelling Gereed</div>
+    <div class="modal-sub">Overzicht voor Storax B.V.</div>
+    <div class="modal-content" id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn-close" onclick="closeModal()">Sluiten</button>
+      <button class="btn-copy" onclick="copyOrder()">Kopieren</button>
+      <a class="btn-email" id="emailBtn" href="#">E-mail Storax</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS = [
+  { id:'so30', favorite:true, type:'Hoekbeschermer', name:'SO-30', isPlate:false,
+    desc:'Geextrudeerd Acrovyn beschermprofiel, 30 mm schoot. Dikte 2,8 mm. Standaardlengte 3.000 mm.',
+    specs:[{l:'Schoot',v:'30 mm'},{l:'Dikte',v:'2,8 mm'},{l:'Lengte',v:'3.000 mm'}],
+    unit:'stks', sizes:['3.000 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','7024 Graphite','11 Aqua Blue','112 Pacific Blue','Andere kleur'] },
+  { id:'acrovyn2000', favorite:true, type:'Wandbeplating', name:'Acrovyn 2000', isPlate:true,
+    desc:'Wandbeschermingsplaten 2 mm, suede structuur, slag- en krasvast. Standaard 3000x1300 mm of op maat.',
+    specs:[{l:'Dikte',v:'2 mm'},{l:'Maat',v:'3000x1300 mm'},{l:'Brand',v:'B-S2-d0'}],
+    unit:'platen', sizes:['3000x1300 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','933 Mission White','100 Eggshell White','24 Dove Grey','136 Pearl Grey','11 Aqua Blue','325 Cape Blue','22 Anis','Andere kleur'] },
+  { id:'so50', favorite:false, type:'Hoekbeschermer', name:'SO-50', isPlate:false,
+    desc:'Geextrudeerd Acrovyn beschermprofiel, 50 mm schoot. Dikte 2,8 mm.',
+    specs:[{l:'Schoot',v:'50 mm'},{l:'Dikte',v:'2,8 mm'},{l:'Lengte',v:'3.000 mm'}],
+    unit:'stks', sizes:['3.000 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','7024 Graphite','11 Aqua Blue','Andere kleur'] },
+  { id:'so75', favorite:false, type:'Hoekbeschermer', name:'SO-75', isPlate:false,
+    desc:'Geextrudeerd Acrovyn beschermprofiel, 75 mm schoot. Dikte 3 mm.',
+    specs:[{l:'Schoot',v:'75 mm'},{l:'Dikte',v:'3 mm'},{l:'Lengte',v:'3.000 mm'}],
+    unit:'stks', sizes:['3.000 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','11 Aqua Blue','Andere kleur'] },
+  { id:'sm20', favorite:false, type:'Hoekbeschermer', name:'SM-20', isPlate:false,
+    desc:'Aluminium onderprofiel + Acrovyn beschermprofiel, 75 mm. Kliksysteem met schokabsorptie.',
+    specs:[{l:'Breedte',v:'75 mm'},{l:'Systeem',v:'Klik'},{l:'Lengte',v:'3.000 mm'}],
+    unit:'stks', sizes:['3.000 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','11 Aqua Blue','22 Anis','Andere kleur'] },
+  { id:'acrovyn4000', favorite:false, type:'Wandbeplating', name:'Acrovyn 4000', isPlate:true,
+    desc:'PVC-vrije wandbeschermingsplaten 1,5 mm. Cradle-to-cradle gecertificeerd, B-S1-d0.',
+    specs:[{l:'Dikte',v:'1,5 mm'},{l:'Maat',v:'3000x1300 mm'},{l:'Brand',v:'B-S1-d0'}],
+    unit:'platen', sizes:['3000x1300 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','24 Dove Grey','11 Aqua Blue','Andere kleur'] },
+  { id:'bactericide', favorite:false, type:'Wandbeplating', name:'Acrovyn Bactericide', isPlate:true,
+    desc:'100% bacteriedodende wandplaten, 2 mm. ISO 22196 gecertificeerd. Ideaal voor zorginstellingen.',
+    specs:[{l:'Dikte',v:'2 mm'},{l:'Norm',v:'ISO 22196'},{l:'Brand',v:'B-S2-d0'}],
+    unit:'platen', sizes:['3000x1300 mm','Op maat'],
+    colors:['9003 Snow White','933 Mission White','100 Eggshell White','24 Dove Grey','11 Aqua Blue'] },
+  { id:'scr50', favorite:false, type:'Stootlijst', name:'SCR-50', isPlate:false,
+    desc:'Ronde muurstootlijst Acrovyn, 127 mm hoog, 27 mm diep. Aluminium beugels h.o.h. 600-800 mm.',
+    specs:[{l:'Hoogte',v:'127 mm'},{l:'Diepte',v:'27 mm'},{l:'Lengte',v:'4.000 mm'}],
+    unit:'stks', sizes:['4.000 mm','Op maat'],
+    colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','Andere kleur'] }
+];
+
+var RAND_OPTIONS = ['Geen afwerking','Rond afgewerkt','Schuin 45 graden'];
+
+// ── State ─────────────────────────────────────────────────────────────────
+// Profile: { qty, color, size, customSize, rand }
+// Plate:   { draft: { qty, maat, customL, customB, color, rand }, rows: [...committed] }
+var state = {};
+
+function freshDraft() {
+  return { qty:1, maat:'standaard', customL:'', customB:'', color:'', rand:'Geen afwerking' };
+}
+function freshPlateState() { return { draft: freshDraft(), rows: [] }; }
+function freshProfileState(p) { return { qty:0, color:'', size:p.sizes[0], customSize:'', rand:'' }; }
+
+PRODUCTS.forEach(function(p) {
+  state[p.id] = p.isPlate ? freshPlateState() : freshProfileState(p);
+});
+
+// ── Plate card ────────────────────────────────────────────────────────────
+function buildPlateCard(p) {
+  var s  = state[p.id];
+  var d  = s.draft;
+  var isOpMaat = d.maat === 'opmaat';
+
+  var specsHtml = p.specs.map(function(sp) {
+    return '<div class="spec"><span class="spec-label">'+sp.l+'</span><span class="spec-value">'+sp.v+'</span></div>';
+  }).join('');
+
+  var sizesHtml = p.sizes.map(function(sz, si) {
+    var key = si === 0 ? 'standaard' : 'opmaat';
+    var a   = d.maat === key ? ' active' : '';
+    return '<span class="size-chip'+a+'" data-pid="'+p.id+'" data-maat="'+key+'">'+sz+'</span>';
+  }).join('');
+
+  var colorsHtml = p.colors.map(function(c) {
+    var a = d.color === c ? ' active' : '';
+    return '<span class="color-chip'+a+'" data-pid="'+p.id+'" data-dc="'+c+'">'+c+'</span>';
+  }).join('');
+
+  var randHtml = RAND_OPTIONS.map(function(r) {
+    var a = (d.rand || 'Geen afwerking') === r ? ' active' : '';
+    return '<span class="rand-chip'+a+'" data-pid="'+p.id+'" data-dr="'+r+'">'+r+'</span>';
+  }).join('');
+
+  var committedHtml = buildCommittedRows(p);
+
+  return '<div class="product-card'+(p.favorite?' favorite':'')+'" id="card-'+p.id+'">'
+    +'<div class="card-top"><span class="product-type">'+p.type+'</span>'
+    +(p.favorite?'<span class="fav-badge">Favoriet</span>':'')+'</div>'
+    +'<div class="product-name">'+p.name+'</div>'
+    +'<div class="product-desc">'+p.desc+'</div>'
+    +'<div class="specs-row">'+specsHtml+'</div>'
+
+    // Afmeting
+    +'<div class="chip-section"><div class="chip-label">Afmeting</div>'
+    +'<div class="chip-row">'+sizesHtml+'</div>'
+    +'<div class="custom-size-wrap'+(isOpMaat?' visible':'')+'" id="dwrap-'+p.id+'">'
+    +'<div class="custom-size-row">'
+    +'<div class="custom-size-field"><span class="custom-size-fieldlabel">Lengte (mm)</span>'
+    +'<input class="custom-size-input" type="number" min="1" placeholder="bijv. 2400" value="'+(d.customL||'')+'" id="dl-'+p.id+'" data-pid="'+p.id+'" data-df="L"></div>'
+    +'<div class="custom-size-dim-sep">&#215;</div>'
+    +'<div class="custom-size-field"><span class="custom-size-fieldlabel">Breedte (mm)</span>'
+    +'<input class="custom-size-input" type="number" min="1" placeholder="bijv. 900" value="'+(d.customB||'')+'" id="db-'+p.id+'" data-pid="'+p.id+'" data-df="B"></div>'
+    +'</div></div></div>'
+
+    // Kleur
+    +'<div class="chip-section"><div class="chip-label">Kleur</div>'
+    +'<div class="chip-row" id="dcolors-'+p.id+'">'+colorsHtml+'</div></div>'
+
+    // Randafwerking
+    +'<div class="chip-section"><div class="chip-label">Randafwerking</div>'
+    +'<div class="chip-row" id="drand-'+p.id+'">'+randHtml+'</div></div>'
+
+    // Aantal + toevoegen
+    +'<div class="draft-qty-row">'
+    +'<span class="draft-qty-label">Aantal</span>'
+    +'<div class="qty-ctrl">'
+    +'<button class="qty-btn" data-pid="'+p.id+'" data-dd="-1">&#8722;</button>'
+    +'<input class="qty-input" type="number" min="1" value="'+d.qty+'" id="dq-'+p.id+'" data-pid="'+p.id+'" style="width:44px;">'
+    +'<button class="qty-btn" data-pid="'+p.id+'" data-dd="1">+</button>'
+    +'<span class="qty-unit">platen</span>'
+    +'</div></div>'
+
+    +'<button class="btn-add-to-order" data-pid="'+p.id+'">+ Toevoegen aan bestelling</button>'
+
+    // Committed rows
+    +committedHtml
+    +'</div>';
+}
+
+function buildCommittedRows(p) {
+  var rows = state[p.id].rows;
+  if (!rows.length) return '';
+  var items = rows.map(function(row, i) {
+    var sz     = getPlateRowSize(p.id, row);
+    var color  = row.color  || 'geen kleur';
+    var rand   = row.rand   || 'Geen afwerking';
+    var detail = sz + ' &nbsp;&middot;&nbsp; ' + color + (rand !== 'Geen afwerking' ? ' &nbsp;&middot;&nbsp; ' + rand : '');
+    return '<div class="committed-row">'
+      +'<div class="committed-row-info">'
+        +'<div class="committed-row-size">Plaat '+(i+1)+'</div>'
+        +'<div class="committed-row-detail">'+detail+'</div>'
+      +'</div>'
+      +'<div class="committed-row-right">'
+        +'<span class="committed-row-qty">'+row.qty+' st.</span>'
+        +'<button class="committed-row-del" data-pid="'+p.id+'" data-ri="'+i+'" title="Verwijder">&#10005;</button>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+
+  var total = rows.reduce(function(a,r){return a+r.qty;},0);
+  return '<div class="committed-rows">'
+    +'<div class="committed-rows-label">'+rows.length+' '+(rows.length>1?'varianten':'variant')+' &nbsp;&middot;&nbsp; '+total+' platen totaal</div>'
+    +items
+    +'</div>';
+}
+
+// ── Profile card ──────────────────────────────────────────────────────────
+function buildProfileCard(p) {
+  var s = state[p.id];
+  var specsHtml = p.specs.map(function(sp) {
+    return '<div class="spec"><span class="spec-label">'+sp.l+'</span><span class="spec-value">'+sp.v+'</span></div>';
+  }).join('');
+  var sizesHtml = p.sizes.map(function(sz) {
+    var a = s.size===sz?' active':'';
+    return '<span class="size-chip'+a+'" data-id="'+p.id+'" data-sz="'+sz+'">'+sz+'</span>';
+  }).join('');
+  var colorsHtml = p.colors.map(function(c) {
+    var a = s.color===c?' active':'';
+    return '<span class="color-chip'+a+'" data-id="'+p.id+'" data-c="'+c+'">'+c+'</span>';
+  }).join('');
+  var randHtml = RAND_OPTIONS.map(function(r) {
+    var a = (s.rand||'Geen afwerking')===r?' active':'';
+    return '<span class="rand-chip'+a+'" data-id="'+p.id+'" data-r="'+r+'">'+r+'</span>';
+  }).join('');
+  var isOpMaat = s.size==='Op maat';
+
+  return '<div class="product-card'+(p.favorite?' favorite':'')+'" id="card-'+p.id+'">'
+    +'<div class="card-top"><span class="product-type">'+p.type+'</span>'+(p.favorite?'<span class="fav-badge">Favoriet</span>':'')+'</div>'
+    +'<div class="product-name">'+p.name+'</div>'
+    +'<div class="product-desc">'+p.desc+'</div>'
+    +'<div class="specs-row">'+specsHtml+'</div>'
+    +'<div class="qty-row"><span class="qty-label">Aantal</span>'
+      +'<div class="qty-ctrl">'
+        +'<button class="qty-btn" data-id="'+p.id+'" data-d="-1">&#8722;</button>'
+        +'<input class="qty-input" type="number" min="0" value="'+s.qty+'" id="qi-'+p.id+'" data-id="'+p.id+'">'
+        +'<button class="qty-btn" data-id="'+p.id+'" data-d="1">+</button>'
+        +'<span class="qty-unit">'+p.unit+'</span>'
+      +'</div></div>'
+    +'<div class="chip-section"><div class="chip-label">Afmeting / lengte</div>'
+      +'<div class="chip-row">'+sizesHtml+'</div>'
+      +'<div class="custom-size-wrap'+(isOpMaat?' visible':'')+'" id="cwrap-'+p.id+'">'
+        +'<div class="custom-size-row"><div class="custom-size-field">'
+          +'<span class="custom-size-fieldlabel">Lengte (mm)</span>'
+          +'<input class="custom-size-input" type="number" min="1" id="csi-'+p.id+'" data-id="'+p.id+'" placeholder="bijv. 2500" value="'+(s.customSize||'')+'">'
+        +'</div></div>'
+      +'</div></div>'
+    +'<div class="chip-section"><div class="chip-label">Kleur</div>'
+      +'<div class="chip-row" id="colors-'+p.id+'">'+colorsHtml+'</div></div>'
+    +'</div>';
+}
+
+function buildCard(p) { return p.isPlate ? buildPlateCard(p) : buildProfileCard(p); }
+
+function render() {
+  document.getElementById('favGrid').innerHTML   = PRODUCTS.filter(function(p){return p.favorite;}).map(buildCard).join('');
+  document.getElementById('otherGrid').innerHTML = PRODUCTS.filter(function(p){return !p.favorite;}).map(buildCard).join('');
+  updateSummary();
+}
+
+function rerenderPlateCard(pid) {
+  var p = PRODUCTS.find(function(x){return x.id===pid;});
+  document.getElementById('card-'+pid).outerHTML = buildPlateCard(p);
+}
+
+// ── Events ────────────────────────────────────────────────────────────────
+document.addEventListener('click', function(e) {
+  var el = e.target;
+
+  // ── Plate: + Toevoegen
+  if (el.classList.contains('btn-add-to-order')) {
+    var pid = el.getAttribute('data-pid');
+    var d   = state[pid].draft;
+    var row = { qty: d.qty, maat: d.maat, customL: d.customL, customB: d.customB, color: d.color, rand: d.rand };
+    state[pid].rows.push(row);
+    state[pid].draft = freshDraft();
+    rerenderPlateCard(pid);
+    updateSummary();
+    showToast(PRODUCTS.find(function(p){return p.id===pid;}).name+' toegevoegd');
+    return;
+  }
+
+  // ── Plate: delete committed row
+  if (el.classList.contains('committed-row-del')) {
+    var pid = el.getAttribute('data-pid');
+    var ri  = parseInt(el.getAttribute('data-ri'),10);
+    state[pid].rows.splice(ri,1);
+    rerenderPlateCard(pid);
+    updateSummary();
+    return;
+  }
+
+  // ── Plate: draft qty btn
+  if (el.classList.contains('qty-btn') && el.hasAttribute('data-pid') && el.hasAttribute('data-dd')) {
+    var pid   = el.getAttribute('data-pid');
+    var delta = parseInt(el.getAttribute('data-dd'),10);
+    state[pid].draft.qty = Math.max(1, (state[pid].draft.qty||1)+delta);
+    document.getElementById('dq-'+pid).value = state[pid].draft.qty;
+    return;
+  }
+
+  // ── Profile: qty btn
+  if (el.classList.contains('qty-btn') && el.hasAttribute('data-id') && el.hasAttribute('data-d')) {
+    var id    = el.getAttribute('data-id');
+    var delta = parseInt(el.getAttribute('data-d'),10);
+    state[id].qty = Math.max(0,(state[id].qty||0)+delta);
+    document.getElementById('qi-'+id).value = state[id].qty;
+    updateSummary();
+    if (state[id].qty>0) showToast(PRODUCTS.find(function(p){return p.id===id;}).name+' toegevoegd');
+    return;
+  }
+
+  // ── Plate: draft maat chip
+  if (el.classList.contains('size-chip') && el.hasAttribute('data-pid')) {
+    var pid  = el.getAttribute('data-pid');
+    var maat = el.getAttribute('data-maat');
+    state[pid].draft.maat = maat;
+    el.closest('.chip-row').querySelectorAll('.size-chip').forEach(function(c){c.classList.remove('active');});
+    el.classList.add('active');
+    var wrap = document.getElementById('dwrap-'+pid);
+    if (maat==='opmaat') { wrap.classList.add('visible'); setTimeout(function(){ document.getElementById('dl-'+pid).focus(); },40); }
+    else wrap.classList.remove('visible');
+    return;
+  }
+
+  // ── Profile: size chip
+  if (el.classList.contains('size-chip') && el.hasAttribute('data-id')) {
+    var id = el.getAttribute('data-id');
+    var sz = el.getAttribute('data-sz');
+    state[id].size = sz;
+    el.closest('.chip-row').querySelectorAll('.size-chip').forEach(function(c){c.classList.remove('active');});
+    el.classList.add('active');
+    var wrap = document.getElementById('cwrap-'+id);
+    if (sz==='Op maat') { wrap.classList.add('visible'); setTimeout(function(){document.getElementById('csi-'+id).focus();},40); }
+    else wrap.classList.remove('visible');
+    updateSummary();
+    return;
+  }
+
+  // ── Plate: draft color chip
+  if (el.classList.contains('color-chip') && el.hasAttribute('data-pid')) {
+    var pid = el.getAttribute('data-pid');
+    state[pid].draft.color = el.getAttribute('data-dc');
+    el.closest('.chip-row').querySelectorAll('.color-chip').forEach(function(c){c.classList.remove('active');});
+    el.classList.add('active');
+    return;
+  }
+
+  // ── Profile: color chip
+  if (el.classList.contains('color-chip') && el.hasAttribute('data-id')) {
+    var id = el.getAttribute('data-id');
+    state[id].color = el.getAttribute('data-c');
+    el.closest('.chip-row').querySelectorAll('.color-chip').forEach(function(c){c.classList.remove('active');});
+    el.classList.add('active');
+    return;
+  }
+
+  // ── Plate: draft rand chip
+  if (el.classList.contains('rand-chip') && el.hasAttribute('data-pid')) {
+    var pid = el.getAttribute('data-pid');
+    state[pid].draft.rand = el.getAttribute('data-dr');
+    el.closest('.chip-row').querySelectorAll('.rand-chip').forEach(function(c){c.classList.remove('active');});
+    el.classList.add('active');
+    return;
+  }
+
+  // ── Profile: rand chip
+  if (el.classList.contains('rand-chip') && el.hasAttribute('data-id')) {
+    var id = el.getAttribute('data-id');
+    state[id].rand = el.getAttribute('data-r');
+    el.closest('.chip-row').querySelectorAll('.rand-chip').forEach(function(c){c.classList.remove('active');});
+    el.classList.add('active');
+    return;
+  }
+});
+
+document.addEventListener('change', function(e) {
+  // Profile qty
+  if (e.target.classList.contains('qty-input') && e.target.hasAttribute('data-id')) {
+    var id = e.target.getAttribute('data-id');
+    state[id].qty = Math.max(0,parseInt(e.target.value,10)||0);
+    updateSummary();
+  }
+  // Plate draft qty
+  if (e.target.id && e.target.id.indexOf('dq-')===0) {
+    var pid = e.target.getAttribute('data-pid');
+    state[pid].draft.qty = Math.max(1,parseInt(e.target.value,10)||1);
+  }
+});
+
+document.addEventListener('input', function(e) {
+  // Profile custom size
+  if (e.target.hasAttribute('data-id') && e.target.id && e.target.id.indexOf('csi-')===0) {
+    state[e.target.getAttribute('data-id')].customSize = e.target.value;
+    updateSummary();
+  }
+  // Plate draft L/B
+  if (e.target.hasAttribute('data-df')) {
+    var pid = e.target.getAttribute('data-pid');
+    var f   = e.target.getAttribute('data-df');
+    if (f==='L') state[pid].draft.customL = e.target.value;
+    if (f==='B') state[pid].draft.customB = e.target.value;
+  }
+});
+
+// ── Helpers ───────────────────────────────────────────────────────────────
+function getPlateRowSize(pid, row) {
+  var p = PRODUCTS.find(function(x){return x.id===pid;});
+  if (row.maat!=='opmaat') return p.sizes[0];
+  if (!row.customL && !row.customB) return 'Op maat';
+  return (row.customL||'?')+' mm x '+(row.customB||'?')+' mm';
+}
+
+function getProfileSizeDisplay(id) {
+  var s = state[id];
+  if (s.size!=='Op maat') return s.size;
+  return s.customSize ? s.customSize+' mm (maatwerk)' : 'Op maat (lengte nog invullen)';
+}
+
+function updateSummary() {
+  var totalItems = 0;
+  var html = '';
+
+  PRODUCTS.forEach(function(p) {
+    var s = state[p.id];
+    if (p.isPlate) {
+      if (!s.rows.length) return;
+      totalItems++;
+      var totalQty = s.rows.reduce(function(a,r){return a+r.qty;},0);
+      var details  = s.rows.map(function(row, i) {
+        var sz = getPlateRowSize(p.id,row);
+        return '<strong>Plaat '+(i+1)+'</strong> &nbsp;&mdash;&nbsp; '+sz
+          +(row.color?' &nbsp;&middot;&nbsp; '+row.color:'')
+          +(row.rand&&row.rand!=='Geen afwerking'?' &nbsp;&middot;&nbsp; '+row.rand:'')
+          +' &nbsp;&mdash;&nbsp; '+row.qty+' st.';
+      }).join('<br>');
+      html += '<div class="summary-item"><div><div class="summary-item-name">'+p.name+'</div>'
+        +'<div class="summary-item-detail">'+details+'</div></div>'
+        +'<span class="summary-item-qty">'+totalQty+' platen</span></div>';
+    } else {
+      if (!s.qty) return;
+      totalItems++;
+      var detail = getProfileSizeDisplay(p.id)+(s.color?' - '+s.color:'')+(s.rand&&s.rand!=='Geen afwerking'?' - '+s.rand:'');
+      html += '<div class="summary-item"><div><div class="summary-item-name">'+p.name+'</div>'
+        +'<div class="summary-item-detail">'+detail+'</div></div>'
+        +'<span class="summary-item-qty">'+s.qty+' '+p.unit+'</span></div>';
+    }
+  });
+
+  document.getElementById('itemCount').textContent = totalItems+' item'+(totalItems!==1?'s':'');
+  document.getElementById('summaryItems').innerHTML = html||'<p class="empty-msg">Nog geen producten geselecteerd...</p>';
+}
+
+function buildOrderText() {
+  var project = document.getElementById('projectNaam').value||'-';
+  var opm     = document.getElementById('opmerkingen').value;
+  var datum   = new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'long',year:'numeric'});
+  var sep     = '--------------------------------------------------';
+  var hasItems = false;
+  var txt = 'BESTELLING STORAX B.V.\nDatum:   '+datum+'\nProject: '+project+'\n\nPRODUCTEN\n'+sep+'\n';
+
+  PRODUCTS.forEach(function(p) {
+    var s = state[p.id];
+    if (p.isPlate) {
+      if (!s.rows.length) return;
+      hasItems = true;
+      var totalQty = s.rows.reduce(function(a,r){return a+r.qty;},0);
+      txt += p.name+' ('+p.type+') - '+totalQty+' platen totaal\n';
+      s.rows.forEach(function(row, i) {
+        var sz = getPlateRowSize(p.id,row);
+        txt += '  Plaat '+(i+1)+':  '+row.qty+'x  '+sz+'  |  '+(row.color||'geen kleur')+'  |  '+(row.rand||'Geen afwerking')+'\n';
+      });
+      txt += '\n';
+    } else {
+      if (!s.qty) return;
+      hasItems = true;
+      txt += p.name+' ('+p.type+')\n';
+      txt += '  Aantal:   '+s.qty+' '+p.unit+'\n';
+      txt += '  Afmeting: '+getProfileSizeDisplay(p.id)+'\n';
+      if (s.color) txt += '  Kleur:    '+s.color+'\n';
+      if (s.rand)  txt += '  Rand:     '+s.rand+'\n';
+      txt += '\n';
+    }
+  });
+
+  if (!hasItems) return null;
+  txt += sep+'\n';
+  if (opm) txt += '\nOPMERKINGEN\n'+opm+'\n';
+  return txt;
+}
+
+function openModal() {
+  var txt = buildOrderText();
+  if (!txt) { showToast('Voeg eerst producten toe'); return; }
+  document.getElementById('modalContent').textContent = txt;
+  document.getElementById('emailBtn').href = 'mailto:storax@storax.nl?subject='
+    +encodeURIComponent('Bestelling Acrovyn / Muurbescherming')+'&body='+encodeURIComponent(txt);
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+function copyOrder(){ navigator.clipboard.writeText(document.getElementById('modalContent').textContent).then(function(){showToast('Gekopieerd!');}); }
+function resetAll(){
+  PRODUCTS.forEach(function(p){ state[p.id] = p.isPlate ? freshPlateState() : freshProfileState(p); });
+  render(); showToast('Formulier leeggemaakt');
+}
+function showToast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},2200); }
+
+document.getElementById('summaryDate').textContent = new Date().toLocaleDateString('nl-NL');
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+render();
+</script>
+</body>
+</html>
