@@ -135,7 +135,10 @@
   .btn-email:hover{background:var(--accent);}
 
   /* Field */
-  .field-group{display:flex;flex-direction:column;gap:6px;}
+  .pin-btn{background:var(--panel);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;padding:18px;cursor:pointer;transition:all .15s;letter-spacing:1px;}
+  .pin-btn:hover,.pin-btn:active{background:var(--blue);border-color:var(--blue);transform:scale(.96);}
+  .pin-del{font-size:18px;color:var(--muted);}
+  .pin-del:hover{color:#fff;}
   .field-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
   .field-input{background:var(--panel);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;padding:10px 12px;transition:border-color .2s;}
   .field-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,144,212,.1);}
@@ -152,14 +155,55 @@
 <body>
 
 <header>
-  <div class="logo">STORAX <span>Bestelformulier</span></div>
+  <div class="logo" style="display:flex;align-items:center;gap:16px;">
+    <div style="height:36px;width:auto;display:flex;align-items:center;">
+      <svg viewBox="0 0 1145.196 309.572" height="36" xmlns="http://www.w3.org/2000/svg" style="fill:#009fe3;">
+        <g transform="matrix(1.3333333,0,0,-1.3333333,0,309.572)"><g><g clip-path="url(#clipPath18)"><g transform="translate(118.0649,159.6025)"><path style="fill:#009fe3;fill-opacity:1;fill-rule:nonzero;stroke:none" d="m 0,0 c 13.766,0 24.708,-5.278 24.155,-20.351 h 28.106 c 0,31.113 -23.029,43.37 -50.56,43.37 -26.037,0 -53.377,-11.876 -53.377,-41.86 0,-23.223 16.973,-30.955 33.96,-36.224 16.782,-5.099 34.138,-7.735 34.138,-20.95 0,-13.379 -13.801,-19.04 -25.663,-19.04 -16.986,0 -29.998,5.851 -29.042,24.899 h -28.106 c 0,-32.444 18.843,-47.898 56.022,-47.898 25.642,0 54.885,12.248 54.885,44.498 0,24.143 -14.892,32.256 -36.042,37.729 -9.23,2.25 -32.035,5.649 -32.035,19.035 C -23.559,-4.32 -11.325,0 0,0"/></g><g transform="translate(569.7051,93.5645)"><path style="fill:#009fe3;fill-opacity:1;fill-rule:nonzero;stroke:none" d="M 0,0 27.251,53.578 H 27.61 L 33.802,0 Z m -93.324,21.7 h -26.248 l 7.596,37.923 h 26.97 c 11.21,0 20.96,-2.084 20.96,-16.592 0,-15.106 -14.274,-21.14 -29.278,-21.331 m -86.842,8.713 c 0,0 -0.022,-0.099 -0.043,-0.315 h -12.111 c 1.393,9.432 0.605,18.291 -1.195,26.055 h 12.066 l 0.09,-0.265 c 0,0 1.589,-7.162 1.589,-13.138 0,-5.978 -0.396,-12.337 -0.396,-12.337 M -184.15,12.92 c -2.791,-8.756 -3.962,-9.952 -3.962,-9.952 l -0.248,-0.562 h -11.842 c 3.198,6.904 5.382,14.543 7.147,23.718 h 12.18 c -0.641,-3.355 -1.698,-8.283 -3.275,-13.204 m -5.954,-14.71 c 0,0 -5.91,-9.69 -10.762,-13.518 -4.31,-3.457 -16.635,-7.89 -21.656,-9.624 9.399,7.855 15.759,15.161 20.284,23.365 h 12.225 z m -36.268,0.223 h 18.202 c -4.492,-7.024 -8.814,-11.31 -9.636,-12.121 -0.843,-0.857 -7.226,-5.764 -13.215,-10.357 z m -9.15,-24.616 c -2.385,3.691 -6.18,9.802 -7.621,13.587 -0.958,2.501 -2.656,5.653 -3.974,11.029 h 16.693 z m -30.899,24.616 h 14.835 c 2.454,-10.186 6.124,-18.575 8.657,-23.637 -5.934,1.911 -17.652,6.661 -23.492,23.637 m -2.613,27.691 h 15.219 c -0.776,-8.343 -0.077,-16.41 1.362,-23.718 h -15.205 c -3.401,12.114 -2.219,20.306 -1.376,23.718 m 0.553,4.685 c 0,0 2.533,14.496 8.025,25.344 h 15.716 c -3.208,-6.019 -6.023,-13.302 -7.88,-22.036 -0.282,-1.329 -0.506,-2.669 -0.722,-4.019 h -15.139 z m 13.53,33.416 c 9.366,9.366 16.715,17.899 35.805,19.89 0.17,0.024 0.362,0.024 0.552,0.024 -2.003,-1.205 -3.758,-2.342 -4.277,-2.861 -0.9,-0.876 -11.009,-6.966 -19.619,-21.158 h -15.691 c 0.98,1.552 2.06,2.935 3.23,4.105 m 41.411,16.064 0.35,1.675 -4.503,-21.844 h -19.563 c 10.142,13.73 23.716,20.169 23.716,20.169 m 3.873,-0.968 c 4.57,-4.04 8.047,-10.761 10.221,-19.201 h -14.195 z m -10.164,-49.223 5.368,26.055 h 15.906 c 1.506,-7.731 1.969,-16.623 1.191,-26.055 z m -0.823,-3.974 h 22.851 c -1.261,-9.32 -4.458,-17.355 -8.014,-23.718 h -19.744 z m -27.532,3.974 c 0.101,1.329 0.238,2.645 0.416,4.019 1.014,8.621 4.008,15.925 7.814,22.036 h 21.44 l -5.38,-26.055 z m 23.468,-3.974 -4.894,-23.718 h -18.336 c -0.936,5.642 -1.374,13.195 -0.6,23.718 z m 36.211,44.474 c 2.375,-2.375 5.55,-9.939 5.55,-9.939 l 0.171,-0.539 h -11.775 c -2.884,10.118 -7.262,18.029 -10.041,22.41 9.421,-3.322 14.419,-10.265 16.095,-11.932 M 171.061,82.643 139.433,43.74 119.402,82.643 H 88.315 L 118.686,18.886 66.65,-43.576 46.912,82.643 H 18.396 L -52.432,-45.116 c -0.293,2.703 -0.403,5.665 -0.403,8.736 0,8.275 0.911,17.347 0.911,23.363 0,10.586 -2.701,20.387 -13.372,23.776 v 0.388 c 17.334,2.64 29.673,17.916 29.673,36.207 0,26.035 -15.221,35.648 -38.545,35.289 h -61.693 l -10.311,-51.296 c 1.059,5.324 6.9,75.056 -66.221,77.038 -41.386,1.112 -63.437,-18.091 -74.784,-35.03 l 1.971,9.288 h -108.443 l -5.279,-24.91 h 38.282 l -23.007,-109.749 h 25.564 l 23.028,109.749 h 39.678 c -2.172,-5.416 -2.916,-9.007 -2.916,-9.007 0,0 -24.266,-91.895 53.692,-101.058 66.705,-6.864 88.17,40.971 95.148,67.351 l -13.517,-67.09 h 28.389 l 10.68,52.64 h 26.768 c 11.222,0 18.653,-3.202 18.653,-16.217 0,-9.038 -1.466,-18.301 -1.466,-27.351 0,-3.027 0.551,-5.834 1.271,-9.072 h 22.402 -0.025 29.377 l 15.931,29.998 H 36.28 l 4.061,-29.998 h 27.611 v 0.055 h 26.17 l 37.124,42.199 20.362,-42.199 h 31.463 l -32.195,69.584 54.007,65.075 z"/></g></g></g></g>
+      </svg>
+    </div>
+    <span style="font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;">Bestelformulier</span>
+  </div>
   <div class="header-right">
-    <span>storax@storax.nl</span>
     <span class="order-badge" id="itemCount">0 items</span>
   </div>
 </header>
 
-<main>
+<!-- Pin screen -->
+<div id="pinScreen" style="position:fixed;inset:0;background:var(--darker);z-index:999;display:flex;align-items:center;justify-content:center;padding:24px;
+  background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(0,144,212,.15) 0%,transparent 60%);">
+  <div style="text-align:center;max-width:320px;width:100%;">
+    <div style="margin-bottom:24px;">
+      <svg viewBox="0 0 1145.196 309.572" height="48" xmlns="http://www.w3.org/2000/svg">
+        <g transform="matrix(1.3333333,0,0,-1.3333333,0,309.572)"><g><g clip-path="url(#clipPath18)"><g transform="translate(118.0649,159.6025)"><path style="fill:#009fe3;fill-opacity:1;fill-rule:nonzero;stroke:none" d="m 0,0 c 13.766,0 24.708,-5.278 24.155,-20.351 h 28.106 c 0,31.113 -23.029,43.37 -50.56,43.37 -26.037,0 -53.377,-11.876 -53.377,-41.86 0,-23.223 16.973,-30.955 33.96,-36.224 16.782,-5.099 34.138,-7.735 34.138,-20.95 0,-13.379 -13.801,-19.04 -25.663,-19.04 -16.986,0 -29.998,5.851 -29.042,24.899 h -28.106 c 0,-32.444 18.843,-47.898 56.022,-47.898 25.642,0 54.885,12.248 54.885,44.498 0,24.143 -14.892,32.256 -36.042,37.729 -9.23,2.25 -32.035,5.649 -32.035,19.035 C -23.559,-4.32 -11.325,0 0,0"/></g><g transform="translate(569.7051,93.5645)"><path style="fill:#009fe3;fill-opacity:1;fill-rule:nonzero;stroke:none" d="M 0,0 27.251,53.578 H 27.61 L 33.802,0 Z m -93.324,21.7 h -26.248 l 7.596,37.923 h 26.97 c 11.21,0 20.96,-2.084 20.96,-16.592 0,-15.106 -14.274,-21.14 -29.278,-21.331 m -86.842,8.713 c 0,0 -0.022,-0.099 -0.043,-0.315 h -12.111 c 1.393,9.432 0.605,18.291 -1.195,26.055 h 12.066 l 0.09,-0.265 c 0,0 1.589,-7.162 1.589,-13.138 0,-5.978 -0.396,-12.337 -0.396,-12.337 M -184.15,12.92 c -2.791,-8.756 -3.962,-9.952 -3.962,-9.952 l -0.248,-0.562 h -11.842 c 3.198,6.904 5.382,14.543 7.147,23.718 h 12.18 c -0.641,-3.355 -1.698,-8.283 -3.275,-13.204 m -5.954,-14.71 c 0,0 -5.91,-9.69 -10.762,-13.518 -4.31,-3.457 -16.635,-7.89 -21.656,-9.624 9.399,7.855 15.759,15.161 20.284,23.365 h 12.225 z m -36.268,0.223 h 18.202 c -4.492,-7.024 -8.814,-11.31 -9.636,-12.121 -0.843,-0.857 -7.226,-5.764 -13.215,-10.357 z m -9.15,-24.616 c -2.385,3.691 -6.18,9.802 -7.621,13.587 -0.958,2.501 -2.656,5.653 -3.974,11.029 h 16.693 z m -30.899,24.616 h 14.835 c 2.454,-10.186 6.124,-18.575 8.657,-23.637 -5.934,1.911 -17.652,6.661 -23.492,23.637 m -2.613,27.691 h 15.219 c -0.776,-8.343 -0.077,-16.41 1.362,-23.718 h -15.205 c -3.401,12.114 -2.219,20.306 -1.376,23.718 m 0.553,4.685 c 0,0 2.533,14.496 8.025,25.344 h 15.716 c -3.208,-6.019 -6.023,-13.302 -7.88,-22.036 -0.282,-1.329 -0.506,-2.669 -0.722,-4.019 h -15.139 z m 13.53,33.416 c 9.366,9.366 16.715,17.899 35.805,19.89 0.17,0.024 0.362,0.024 0.552,0.024 -2.003,-1.205 -3.758,-2.342 -4.277,-2.861 -0.9,-0.876 -11.009,-6.966 -19.619,-21.158 h -15.691 c 0.98,1.552 2.06,2.935 3.23,4.105 m 41.411,16.064 0.35,1.675 -4.503,-21.844 h -19.563 c 10.142,13.73 23.716,20.169 23.716,20.169 m 3.873,-0.968 c 4.57,-4.04 8.047,-10.761 10.221,-19.201 h -14.195 z m -10.164,-49.223 5.368,26.055 h 15.906 c 1.506,-7.731 1.969,-16.623 1.191,-26.055 z m -0.823,-3.974 h 22.851 c -1.261,-9.32 -4.458,-17.355 -8.014,-23.718 h -19.744 z m -27.532,3.974 c 0.101,1.329 0.238,2.645 0.416,4.019 1.014,8.621 4.008,15.925 7.814,22.036 h 21.44 l -5.38,-26.055 z m 23.468,-3.974 -4.894,-23.718 h -18.336 c -0.936,5.642 -1.374,13.195 -0.6,23.718 z m 36.211,44.474 c 2.375,-2.375 5.55,-9.939 5.55,-9.939 l 0.171,-0.539 h -11.775 c -2.884,10.118 -7.262,18.029 -10.041,22.41 9.421,-3.322 14.419,-10.265 16.095,-11.932 M 171.061,82.643 139.433,43.74 119.402,82.643 H 88.315 L 118.686,18.886 66.65,-43.576 46.912,82.643 H 18.396 L -52.432,-45.116 c -0.293,2.703 -0.403,5.665 -0.403,8.736 0,8.275 0.911,17.347 0.911,23.363 0,10.586 -2.701,20.387 -13.372,23.776 v 0.388 c 17.334,2.64 29.673,17.916 29.673,36.207 0,26.035 -15.221,35.648 -38.545,35.289 h -61.693 l -10.311,-51.296 c 1.059,5.324 6.9,75.056 -66.221,77.038 -41.386,1.112 -63.437,-18.091 -74.784,-35.03 l 1.971,9.288 h -108.443 l -5.279,-24.91 h 38.282 l -23.007,-109.749 h 25.564 l 23.028,109.749 h 39.678 c -2.172,-5.416 -2.916,-9.007 -2.916,-9.007 0,0 -24.266,-91.895 53.692,-101.058 66.705,-6.864 88.17,40.971 95.148,67.351 l -13.517,-67.09 h 28.389 l 10.68,52.64 h 26.768 c 11.222,0 18.653,-3.202 18.653,-16.217 0,-9.038 -1.466,-18.301 -1.466,-27.351 0,-3.027 0.551,-5.834 1.271,-9.072 h 22.402 -0.025 29.377 l 15.931,29.998 H 36.28 l 4.061,-29.998 h 27.611 v 0.055 h 26.17 l 37.124,42.199 20.362,-42.199 h 31.463 l -32.195,69.584 54.007,65.075 z"/></g></g></g></g>
+      </svg>
+    </div>
+    <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:40px;">Bestelformulier</div>
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Pincode</div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:24px;" id="pinDots">
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:none;transition:all .2s;" id="dot0"></div>
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:none;transition:all .2s;" id="dot1"></div>
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:none;transition:all .2s;" id="dot2"></div>
+      <div style="width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:none;transition:all .2s;" id="dot3"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px;">
+      <button class="pin-btn" onclick="pinPress('1')">1</button>
+      <button class="pin-btn" onclick="pinPress('2')">2</button>
+      <button class="pin-btn" onclick="pinPress('3')">3</button>
+      <button class="pin-btn" onclick="pinPress('4')">4</button>
+      <button class="pin-btn" onclick="pinPress('5')">5</button>
+      <button class="pin-btn" onclick="pinPress('6')">6</button>
+      <button class="pin-btn" onclick="pinPress('7')">7</button>
+      <button class="pin-btn" onclick="pinPress('8')">8</button>
+      <button class="pin-btn" onclick="pinPress('9')">9</button>
+      <div></div>
+      <button class="pin-btn" onclick="pinPress('0')">0</button>
+      <button class="pin-btn pin-del" onclick="pinDel()">&#9003;</button>
+    </div>
+    <div id="pinError" style="color:#ff4d4d;font-size:12px;letter-spacing:1px;min-height:18px;margin-top:8px;"></div>
+  </div>
+</div>
+
+<main style="display:none;" id="mainContent">
   <h1 class="page-title">Nieuwe <span>Bestelling</span></h1>
   <p class="page-sub">Muurbescherming &middot; Hoekbeschermers &middot; Acrovyn</p>
 
@@ -205,7 +249,6 @@
     <div class="modal-actions">
       <button class="btn-close" onclick="closeModal()">Sluiten</button>
       <button class="btn-copy" onclick="copyOrder()">Kopieren</button>
-      <a class="btn-email" id="emailBtn" href="#">E-mail Storax</a>
     </div>
   </div>
 </div>
@@ -217,42 +260,42 @@ var PRODUCTS = [
   { id:'so30', favorite:true, type:'Hoekbeschermer', name:'SO-30', isPlate:false,
     desc:'Geextrudeerd Acrovyn beschermprofiel, 30 mm schoot. Dikte 2,8 mm. Standaardlengte 3.000 mm.',
     specs:[{l:'Schoot',v:'30 mm'},{l:'Dikte',v:'2,8 mm'},{l:'Lengte',v:'3.000 mm'}],
-    unit:'stks', sizes:['3.000 mm','Op maat'],
+    unit:'stks', sizes:['3.000 mm','Op maat'], maxSize:3000,
     colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','7024 Graphite','11 Aqua Blue','112 Pacific Blue','Andere kleur'] },
   { id:'acrovyn2000', favorite:true, type:'Wandbeplating', name:'Acrovyn 2000', isPlate:true,
     desc:'Wandbeschermingsplaten 2 mm, suede structuur, slag- en krasvast. Standaard 3000x1300 mm of op maat.',
     specs:[{l:'Dikte',v:'2 mm'},{l:'Maat',v:'3000x1300 mm'},{l:'Brand',v:'B-S2-d0'}],
-    unit:'platen', sizes:['3000x1300 mm','Op maat'],
-    colors:['9010 Pure White','9003 Snow White','933 Mission White','100 Eggshell White','24 Dove Grey','136 Pearl Grey','11 Aqua Blue','325 Cape Blue','22 Anis','Andere kleur'] },
+    unit:'platen', sizes:['3000x1300 mm','Op maat'], maxL:3000, maxB:1300, maxL:3000, maxB:1300,
+    colors:['510 Powder Pink','2040 Coral Blush','2050 Pink Grapefruit','32 Quetsche','101 French Cream','16 Golden Yellow','17 Tangerine','845 Spectrum Red','1510 Almond Green','22 Anis','3040 Prairie Green','6020 Sequoia Green','1015 Ice Blue','5018 Lagoon','4030 Baltic Blue','129 Yale Blue','11 Aqua Blue','325 Cape Blue','112 Pacific Blue','520 Imperial Purple','260 Misty Grey','24 Dove Grey','7024 Graphite','108 Black','7044 Felt','136 Pearl Grey','162 Charcoal Grey','7043 Anthracite Grey','801 Cloud Grey','187 Tan Bark','26 Mole','8019 Earth','9010 Pure White','9003 Snow White','933 Mission White','100 Eggshell White','Andere kleur'] },
   { id:'so50', favorite:false, type:'Hoekbeschermer', name:'SO-50', isPlate:false,
     desc:'Geextrudeerd Acrovyn beschermprofiel, 50 mm schoot. Dikte 2,8 mm.',
     specs:[{l:'Schoot',v:'50 mm'},{l:'Dikte',v:'2,8 mm'},{l:'Lengte',v:'3.000 mm'}],
-    unit:'stks', sizes:['3.000 mm','Op maat'],
+    unit:'stks', sizes:['3.000 mm','Op maat'], maxSize:3000,
     colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','7024 Graphite','11 Aqua Blue','Andere kleur'] },
   { id:'so75', favorite:false, type:'Hoekbeschermer', name:'SO-75', isPlate:false,
     desc:'Geextrudeerd Acrovyn beschermprofiel, 75 mm schoot. Dikte 3 mm.',
     specs:[{l:'Schoot',v:'75 mm'},{l:'Dikte',v:'3 mm'},{l:'Lengte',v:'3.000 mm'}],
-    unit:'stks', sizes:['3.000 mm','Op maat'],
+    unit:'stks', sizes:['3.000 mm','Op maat'], maxSize:3000,
     colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','11 Aqua Blue','Andere kleur'] },
   { id:'sm20', favorite:false, type:'Hoekbeschermer', name:'SM-20', isPlate:false,
     desc:'Aluminium onderprofiel + Acrovyn beschermprofiel, 75 mm. Kliksysteem met schokabsorptie.',
     specs:[{l:'Breedte',v:'75 mm'},{l:'Systeem',v:'Klik'},{l:'Lengte',v:'3.000 mm'}],
-    unit:'stks', sizes:['3.000 mm','Op maat'],
+    unit:'stks', sizes:['3.000 mm','Op maat'], maxSize:3000,
     colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','11 Aqua Blue','22 Anis','Andere kleur'] },
   { id:'acrovyn4000', favorite:false, type:'Wandbeplating', name:'Acrovyn 4000', isPlate:true,
     desc:'PVC-vrije wandbeschermingsplaten 1,5 mm. Cradle-to-cradle gecertificeerd, B-S1-d0.',
     specs:[{l:'Dikte',v:'1,5 mm'},{l:'Maat',v:'3000x1300 mm'},{l:'Brand',v:'B-S1-d0'}],
-    unit:'platen', sizes:['3000x1300 mm','Op maat'],
-    colors:['9010 Pure White','9003 Snow White','24 Dove Grey','11 Aqua Blue','Andere kleur'] },
+    unit:'platen', sizes:['3000x1300 mm','Op maat'], maxL:3000, maxB:1300, maxL:3000, maxB:1300,
+    colors:['510 Powder Pink','2040 Coral Blush','2050 Pink Grapefruit','32 Quetsche','101 French Cream','16 Golden Yellow','17 Tangerine','845 Spectrum Red','1510 Almond Green','22 Anis','3040 Prairie Green','6020 Sequoia Green','1015 Ice Blue','5018 Lagoon','4030 Baltic Blue','129 Yale Blue','11 Aqua Blue','325 Cape Blue','112 Pacific Blue','520 Imperial Purple','260 Misty Grey','24 Dove Grey','7024 Graphite','108 Black','7044 Felt','136 Pearl Grey','162 Charcoal Grey','7043 Anthracite Grey','801 Cloud Grey','187 Tan Bark','26 Mole','8019 Earth','9010 Pure White','9003 Snow White','933 Mission White','100 Eggshell White','Andere kleur'] },
   { id:'bactericide', favorite:false, type:'Wandbeplating', name:'Acrovyn Bactericide', isPlate:true,
     desc:'100% bacteriedodende wandplaten, 2 mm. ISO 22196 gecertificeerd. Ideaal voor zorginstellingen.',
     specs:[{l:'Dikte',v:'2 mm'},{l:'Norm',v:'ISO 22196'},{l:'Brand',v:'B-S2-d0'}],
-    unit:'platen', sizes:['3000x1300 mm','Op maat'],
-    colors:['9003 Snow White','933 Mission White','100 Eggshell White','24 Dove Grey','11 Aqua Blue'] },
+    unit:'platen', sizes:['3000x1300 mm','Op maat'], maxL:3000, maxB:1300, maxL:3000, maxB:1300,
+    colors:['510 Powder Pink','2040 Coral Blush','2050 Pink Grapefruit','32 Quetsche','101 French Cream','16 Golden Yellow','17 Tangerine','845 Spectrum Red','1510 Almond Green','22 Anis','3040 Prairie Green','6020 Sequoia Green','1015 Ice Blue','5018 Lagoon','4030 Baltic Blue','129 Yale Blue','11 Aqua Blue','325 Cape Blue','112 Pacific Blue','520 Imperial Purple','260 Misty Grey','24 Dove Grey','7024 Graphite','108 Black','7044 Felt','136 Pearl Grey','162 Charcoal Grey','7043 Anthracite Grey','801 Cloud Grey','187 Tan Bark','26 Mole','8019 Earth','9010 Pure White','9003 Snow White','933 Mission White','100 Eggshell White','Andere kleur'] },
   { id:'scr50', favorite:false, type:'Stootlijst', name:'SCR-50', isPlate:false,
     desc:'Ronde muurstootlijst Acrovyn, 127 mm hoog, 27 mm diep. Aluminium beugels h.o.h. 600-800 mm.',
     specs:[{l:'Hoogte',v:'127 mm'},{l:'Diepte',v:'27 mm'},{l:'Lengte',v:'4.000 mm'}],
-    unit:'stks', sizes:['4.000 mm','Op maat'],
+    unit:'stks', sizes:['4.000 mm','Op maat'], maxSize:4000,
     colors:['9010 Pure White','9003 Snow White','933 Mission White','24 Dove Grey','Andere kleur'] }
 ];
 
@@ -266,8 +309,11 @@ var state = {};
 function freshDraft() {
   return { qty:1, maat:'standaard', customL:'', customB:'', color:'', rand:'Geen afwerking' };
 }
+function freshProfileDraft(p) {
+  return { qty:1, size:p.sizes[0], customSize:'', color:'' };
+}
 function freshPlateState() { return { draft: freshDraft(), rows: [] }; }
-function freshProfileState(p) { return { qty:0, color:'', size:p.sizes[0], customSize:'', rand:'' }; }
+function freshProfileState(p) { return { draft: freshProfileDraft(p), rows: [] }; }
 
 PRODUCTS.forEach(function(p) {
   state[p.id] = p.isPlate ? freshPlateState() : freshProfileState(p);
@@ -314,10 +360,10 @@ function buildPlateCard(p) {
     +'<div class="custom-size-wrap'+(isOpMaat?' visible':'')+'" id="dwrap-'+p.id+'">'
     +'<div class="custom-size-row">'
     +'<div class="custom-size-field"><span class="custom-size-fieldlabel">Lengte (mm)</span>'
-    +'<input class="custom-size-input" type="number" min="1" placeholder="bijv. 2400" value="'+(d.customL||'')+'" id="dl-'+p.id+'" data-pid="'+p.id+'" data-df="L"></div>'
+    +'<input class="custom-size-input" type="number" min="1" max="'+p.maxL+'" placeholder="bijv. 2400" value="'+(d.customL||'')+'" id="dl-'+p.id+'" data-pid="'+p.id+'" data-df="L"></div>'
     +'<div class="custom-size-dim-sep">&#215;</div>'
     +'<div class="custom-size-field"><span class="custom-size-fieldlabel">Breedte (mm)</span>'
-    +'<input class="custom-size-input" type="number" min="1" placeholder="bijv. 900" value="'+(d.customB||'')+'" id="db-'+p.id+'" data-pid="'+p.id+'" data-df="B"></div>'
+    +'<input class="custom-size-input" type="number" min="1" max="'+p.maxB+'" placeholder="bijv. 900" value="'+(d.customB||'')+'" id="db-'+p.id+'" data-pid="'+p.id+'" data-df="B"></div>'
     +'</div></div></div>'
 
     // Kleur
@@ -355,8 +401,8 @@ function buildCommittedRows(p) {
     var detail = sz + ' &nbsp;&middot;&nbsp; ' + color + (rand !== 'Geen afwerking' ? ' &nbsp;&middot;&nbsp; ' + rand : '');
     return '<div class="committed-row">'
       +'<div class="committed-row-info">'
-        +'<div class="committed-row-size">Plaat '+(i+1)+'</div>'
-        +'<div class="committed-row-detail">'+detail+'</div>'
+        +'<div class="committed-row-size">'+sz+'</div>'
+        +'<div class="committed-row-detail">'+color+(rand !== 'Geen afwerking' ? ' &nbsp;&middot;&nbsp; '+rand : '')+'</div>'
       +'</div>'
       +'<div class="committed-row-right">'
         +'<span class="committed-row-qty">'+row.qty+' st.</span>'
@@ -375,45 +421,81 @@ function buildCommittedRows(p) {
 // ── Profile card ──────────────────────────────────────────────────────────
 function buildProfileCard(p) {
   var s = state[p.id];
+  var d = s.draft;
+  var isOpMaat = d.size === 'Op maat';
+
   var specsHtml = p.specs.map(function(sp) {
     return '<div class="spec"><span class="spec-label">'+sp.l+'</span><span class="spec-value">'+sp.v+'</span></div>';
   }).join('');
+
   var sizesHtml = p.sizes.map(function(sz) {
-    var a = s.size===sz?' active':'';
-    return '<span class="size-chip'+a+'" data-id="'+p.id+'" data-sz="'+sz+'">'+sz+'</span>';
+    var a = d.size===sz?' active':'';
+    return '<span class="size-chip'+a+'" data-pid="'+p.id+'" data-psz="'+sz+'">'+sz+'</span>';
   }).join('');
+
   var colorsHtml = p.colors.map(function(c) {
-    var a = s.color===c?' active':'';
-    return '<span class="color-chip'+a+'" data-id="'+p.id+'" data-c="'+c+'">'+c+'</span>';
+    var a = d.color===c?' active':'';
+    return '<span class="color-chip'+a+'" data-pid="'+p.id+'" data-dc="'+c+'">'+c+'</span>';
   }).join('');
-  var randHtml = RAND_OPTIONS.map(function(r) {
-    var a = (s.rand||'Geen afwerking')===r?' active':'';
-    return '<span class="rand-chip'+a+'" data-id="'+p.id+'" data-r="'+r+'">'+r+'</span>';
-  }).join('');
-  var isOpMaat = s.size==='Op maat';
+
+  var committedHtml = buildProfileCommittedRows(p);
 
   return '<div class="product-card'+(p.favorite?' favorite':'')+'" id="card-'+p.id+'">'
     +'<div class="card-top"><span class="product-type">'+p.type+'</span>'+(p.favorite?'<span class="fav-badge">Favoriet</span>':'')+'</div>'
     +'<div class="product-name">'+p.name+'</div>'
     +'<div class="product-desc">'+p.desc+'</div>'
     +'<div class="specs-row">'+specsHtml+'</div>'
-    +'<div class="qty-row"><span class="qty-label">Aantal</span>'
-      +'<div class="qty-ctrl">'
-        +'<button class="qty-btn" data-id="'+p.id+'" data-d="-1">&#8722;</button>'
-        +'<input class="qty-input" type="number" min="0" value="'+s.qty+'" id="qi-'+p.id+'" data-id="'+p.id+'">'
-        +'<button class="qty-btn" data-id="'+p.id+'" data-d="1">+</button>'
-        +'<span class="qty-unit">'+p.unit+'</span>'
-      +'</div></div>'
+
+    // Afmeting
     +'<div class="chip-section"><div class="chip-label">Afmeting / lengte</div>'
-      +'<div class="chip-row">'+sizesHtml+'</div>'
-      +'<div class="custom-size-wrap'+(isOpMaat?' visible':'')+'" id="cwrap-'+p.id+'">'
-        +'<div class="custom-size-row"><div class="custom-size-field">'
-          +'<span class="custom-size-fieldlabel">Lengte (mm)</span>'
-          +'<input class="custom-size-input" type="number" min="1" id="csi-'+p.id+'" data-id="'+p.id+'" placeholder="bijv. 2500" value="'+(s.customSize||'')+'">'
-        +'</div></div>'
-      +'</div></div>'
+    +'<div class="chip-row">'+sizesHtml+'</div>'
+    +'<div class="custom-size-wrap'+(isOpMaat?' visible':'')+'" id="pwrap-'+p.id+'">'
+    +'<div class="custom-size-row"><div class="custom-size-field">'
+    +'<span class="custom-size-fieldlabel">Lengte (mm)</span>'
+    +'<input class="custom-size-input" type="number" min="1" max="'+p.maxSize+'" placeholder="bijv. 2500" value="'+(d.customSize||'')+'" id="pcs-'+p.id+'" data-pid="'+p.id+'" data-pf="S">'
+    +'</div></div></div></div>'
+
+    // Kleur
     +'<div class="chip-section"><div class="chip-label">Kleur</div>'
-      +'<div class="chip-row" id="colors-'+p.id+'">'+colorsHtml+'</div></div>'
+    +'<div class="chip-row">'+colorsHtml+'</div></div>'
+
+    // Aantal + toevoegen
+    +'<div class="draft-qty-row">'
+    +'<span class="draft-qty-label">Aantal</span>'
+    +'<div class="qty-ctrl">'
+    +'<button class="qty-btn" data-pid="'+p.id+'" data-dd="-1">&#8722;</button>'
+    +'<input class="qty-input" type="number" min="1" value="'+d.qty+'" id="dq-'+p.id+'" data-pid="'+p.id+'" style="width:44px;">'
+    +'<button class="qty-btn" data-pid="'+p.id+'" data-dd="1">+</button>'
+    +'<span class="qty-unit">'+p.unit+'</span>'
+    +'</div></div>'
+
+    +'<button class="btn-add-to-order" data-pid="'+p.id+'" data-ptype="profile">+ Toevoegen aan bestelling</button>'
+
+    +committedHtml
+    +'</div>';
+}
+
+function buildProfileCommittedRows(p) {
+  var rows = state[p.id].rows;
+  if (!rows.length) return '';
+  var items = rows.map(function(row, i) {
+    var sz     = row.size==='Op maat' ? (row.customSize ? row.customSize+' mm (maatwerk)' : 'Op maat') : row.size;
+    var detail = sz + (row.color ? ' &nbsp;&middot;&nbsp; '+row.color : '');
+    return '<div class="committed-row">'
+      +'<div class="committed-row-info">'
+        +'<div class="committed-row-size">'+sz+'</div>'
+        +'<div class="committed-row-detail">'+detail+'</div>'
+      +'</div>'
+      +'<div class="committed-row-right">'
+        +'<span class="committed-row-qty">'+row.qty+' '+p.unit+'</span>'
+        +'<button class="committed-row-del" data-pid="'+p.id+'" data-ri="'+i+'" title="Verwijder">&#10005;</button>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+  var total = rows.reduce(function(a,r){return a+r.qty;},0);
+  return '<div class="committed-rows">'
+    +'<div class="committed-rows-label">'+rows.length+' '+(rows.length>1?'varianten':'variant')+' &nbsp;&middot;&nbsp; '+total+' '+p.unit+' totaal</div>'
+    +items
     +'</div>';
 }
 
@@ -425,87 +507,87 @@ function render() {
   updateSummary();
 }
 
-function rerenderPlateCard(pid) {
+function rerenderCard(pid) {
   var p = PRODUCTS.find(function(x){return x.id===pid;});
-  document.getElementById('card-'+pid).outerHTML = buildPlateCard(p);
+  document.getElementById('card-'+pid).outerHTML = buildCard(p);
 }
 
 // ── Events ────────────────────────────────────────────────────────────────
 document.addEventListener('click', function(e) {
   var el = e.target;
 
-  // ── Plate: + Toevoegen
-  if (el.classList.contains('btn-add-to-order')) {
+  // ── + Toevoegen (plate)
+  if (el.classList.contains('btn-add-to-order') && !el.hasAttribute('data-ptype')) {
     var pid = el.getAttribute('data-pid');
     var d   = state[pid].draft;
-    var row = { qty: d.qty, maat: d.maat, customL: d.customL, customB: d.customB, color: d.color, rand: d.rand };
-    state[pid].rows.push(row);
+    state[pid].rows.push({ qty:d.qty, maat:d.maat, customL:d.customL, customB:d.customB, color:d.color, rand:d.rand });
     state[pid].draft = freshDraft();
-    rerenderPlateCard(pid);
+    rerenderCard(pid);
     updateSummary();
     showToast(PRODUCTS.find(function(p){return p.id===pid;}).name+' toegevoegd');
     return;
   }
 
-  // ── Plate: delete committed row
+  // ── + Toevoegen (profile)
+  if (el.classList.contains('btn-add-to-order') && el.getAttribute('data-ptype')==='profile') {
+    var pid = el.getAttribute('data-pid');
+    var p   = PRODUCTS.find(function(x){return x.id===pid;});
+    var d   = state[pid].draft;
+    state[pid].rows.push({ qty:d.qty, size:d.size, customSize:d.customSize, color:d.color });
+    state[pid].draft = freshProfileDraft(p);
+    rerenderCard(pid);
+    updateSummary();
+    showToast(p.name+' toegevoegd');
+    return;
+  }
+
+  // ── Delete committed row (both)
   if (el.classList.contains('committed-row-del')) {
     var pid = el.getAttribute('data-pid');
     var ri  = parseInt(el.getAttribute('data-ri'),10);
     state[pid].rows.splice(ri,1);
-    rerenderPlateCard(pid);
+    rerenderCard(pid);
     updateSummary();
     return;
   }
 
-  // ── Plate: draft qty btn
+  // ── Draft qty btn (all products via data-dd)
   if (el.classList.contains('qty-btn') && el.hasAttribute('data-pid') && el.hasAttribute('data-dd')) {
     var pid   = el.getAttribute('data-pid');
     var delta = parseInt(el.getAttribute('data-dd'),10);
-    state[pid].draft.qty = Math.max(1, (state[pid].draft.qty||1)+delta);
+    state[pid].draft.qty = Math.max(1,(state[pid].draft.qty||1)+delta);
     document.getElementById('dq-'+pid).value = state[pid].draft.qty;
     return;
   }
 
-  // ── Profile: qty btn
-  if (el.classList.contains('qty-btn') && el.hasAttribute('data-id') && el.hasAttribute('data-d')) {
-    var id    = el.getAttribute('data-id');
-    var delta = parseInt(el.getAttribute('data-d'),10);
-    state[id].qty = Math.max(0,(state[id].qty||0)+delta);
-    document.getElementById('qi-'+id).value = state[id].qty;
-    updateSummary();
-    if (state[id].qty>0) showToast(PRODUCTS.find(function(p){return p.id===id;}).name+' toegevoegd');
-    return;
-  }
-
   // ── Plate: draft maat chip
-  if (el.classList.contains('size-chip') && el.hasAttribute('data-pid')) {
+  if (el.classList.contains('size-chip') && el.hasAttribute('data-maat')) {
     var pid  = el.getAttribute('data-pid');
     var maat = el.getAttribute('data-maat');
     state[pid].draft.maat = maat;
     el.closest('.chip-row').querySelectorAll('.size-chip').forEach(function(c){c.classList.remove('active');});
     el.classList.add('active');
     var wrap = document.getElementById('dwrap-'+pid);
-    if (maat==='opmaat') { wrap.classList.add('visible'); setTimeout(function(){ document.getElementById('dl-'+pid).focus(); },40); }
+    if (maat==='opmaat') { wrap.classList.add('visible'); setTimeout(function(){document.getElementById('dl-'+pid).focus();},40); }
     else wrap.classList.remove('visible');
     return;
   }
 
-  // ── Profile: size chip
-  if (el.classList.contains('size-chip') && el.hasAttribute('data-id')) {
-    var id = el.getAttribute('data-id');
-    var sz = el.getAttribute('data-sz');
-    state[id].size = sz;
+  // ── Profile: draft size chip
+  if (el.classList.contains('size-chip') && el.hasAttribute('data-psz')) {
+    var pid = el.getAttribute('data-pid');
+    var sz  = el.getAttribute('data-psz');
+    state[pid].draft.size = sz;
     el.closest('.chip-row').querySelectorAll('.size-chip').forEach(function(c){c.classList.remove('active');});
     el.classList.add('active');
-    var wrap = document.getElementById('cwrap-'+id);
-    if (sz==='Op maat') { wrap.classList.add('visible'); setTimeout(function(){document.getElementById('csi-'+id).focus();},40); }
+    var wrap = document.getElementById('pwrap-'+pid);
+    if (sz==='Op maat') { wrap.classList.add('visible'); setTimeout(function(){document.getElementById('pcs-'+pid).focus();},40); }
     else wrap.classList.remove('visible');
-    updateSummary();
     return;
   }
 
-  // ── Plate: draft color chip
-  if (el.classList.contains('color-chip') && el.hasAttribute('data-pid')) {
+  // ── Color chip (all via data-dc)
+  if (el.classList.contains('color-chip') && el.hasAttribute('data-dc')) {
     var pid = el.getAttribute('data-pid');
     state[pid].draft.color = el.getAttribute('data-dc');
     el.closest('.chip-row').querySelectorAll('.color-chip').forEach(function(c){c.classList.remove('active');});
@@ -513,28 +595,10 @@ document.addEventListener('click', function(e) {
     return;
   }
 
-  // ── Profile: color chip
-  if (el.classList.contains('color-chip') && el.hasAttribute('data-id')) {
-    var id = el.getAttribute('data-id');
-    state[id].color = el.getAttribute('data-c');
-    el.closest('.chip-row').querySelectorAll('.color-chip').forEach(function(c){c.classList.remove('active');});
-    el.classList.add('active');
-    return;
-  }
-
-  // ── Plate: draft rand chip
-  if (el.classList.contains('rand-chip') && el.hasAttribute('data-pid')) {
+  // ── Plate: rand chip
+  if (el.classList.contains('rand-chip') && el.hasAttribute('data-dr')) {
     var pid = el.getAttribute('data-pid');
     state[pid].draft.rand = el.getAttribute('data-dr');
-    el.closest('.chip-row').querySelectorAll('.rand-chip').forEach(function(c){c.classList.remove('active');});
-    el.classList.add('active');
-    return;
-  }
-
-  // ── Profile: rand chip
-  if (el.classList.contains('rand-chip') && el.hasAttribute('data-id')) {
-    var id = el.getAttribute('data-id');
-    state[id].rand = el.getAttribute('data-r');
     el.closest('.chip-row').querySelectorAll('.rand-chip').forEach(function(c){c.classList.remove('active');});
     el.classList.add('active');
     return;
@@ -542,13 +606,6 @@ document.addEventListener('click', function(e) {
 });
 
 document.addEventListener('change', function(e) {
-  // Profile qty
-  if (e.target.classList.contains('qty-input') && e.target.hasAttribute('data-id')) {
-    var id = e.target.getAttribute('data-id');
-    state[id].qty = Math.max(0,parseInt(e.target.value,10)||0);
-    updateSummary();
-  }
-  // Plate draft qty
   if (e.target.id && e.target.id.indexOf('dq-')===0) {
     var pid = e.target.getAttribute('data-pid');
     state[pid].draft.qty = Math.max(1,parseInt(e.target.value,10)||1);
@@ -556,17 +613,22 @@ document.addEventListener('change', function(e) {
 });
 
 document.addEventListener('input', function(e) {
-  // Profile custom size
-  if (e.target.hasAttribute('data-id') && e.target.id && e.target.id.indexOf('csi-')===0) {
-    state[e.target.getAttribute('data-id')].customSize = e.target.value;
-    updateSummary();
-  }
-  // Plate draft L/B
   if (e.target.hasAttribute('data-df')) {
     var pid = e.target.getAttribute('data-pid');
+    var p   = PRODUCTS.find(function(x){return x.id===pid;});
     var f   = e.target.getAttribute('data-df');
+    var val = parseInt(e.target.value,10);
+    var max = f==='L' ? p.maxL : p.maxB;
+    if (val > max) { e.target.value = max; val = max; }
     if (f==='L') state[pid].draft.customL = e.target.value;
     if (f==='B') state[pid].draft.customB = e.target.value;
+  }
+  if (e.target.hasAttribute('data-pf')) {
+    var pid = e.target.getAttribute('data-pid');
+    var p   = PRODUCTS.find(function(x){return x.id===pid;});
+    var val = parseInt(e.target.value,10);
+    if (val > p.maxSize) { e.target.value = p.maxSize; }
+    state[pid].draft.customSize = e.target.value;
   }
 });
 
@@ -596,7 +658,7 @@ function updateSummary() {
       var totalQty = s.rows.reduce(function(a,r){return a+r.qty;},0);
       var details  = s.rows.map(function(row, i) {
         var sz = getPlateRowSize(p.id,row);
-        return '<strong>Plaat '+(i+1)+'</strong> &nbsp;&mdash;&nbsp; '+sz
+        return '<strong>'+sz+'</strong>'
           +(row.color?' &nbsp;&middot;&nbsp; '+row.color:'')
           +(row.rand&&row.rand!=='Geen afwerking'?' &nbsp;&middot;&nbsp; '+row.rand:'')
           +' &nbsp;&mdash;&nbsp; '+row.qty+' st.';
@@ -605,12 +667,16 @@ function updateSummary() {
         +'<div class="summary-item-detail">'+details+'</div></div>'
         +'<span class="summary-item-qty">'+totalQty+' platen</span></div>';
     } else {
-      if (!s.qty) return;
+      if (!s.rows.length) return;
       totalItems++;
-      var detail = getProfileSizeDisplay(p.id)+(s.color?' - '+s.color:'')+(s.rand&&s.rand!=='Geen afwerking'?' - '+s.rand:'');
+      var totalQty = s.rows.reduce(function(a,r){return a+r.qty;},0);
+      var details  = s.rows.map(function(row,i){
+        var sz = row.size==='Op maat' ? (row.customSize ? row.customSize+' mm' : 'Op maat') : row.size;
+        return '<strong>'+sz+'</strong>'+(row.color?' &nbsp;&middot;&nbsp; '+row.color:'')+' &nbsp;&mdash;&nbsp; '+row.qty+' '+p.unit+'.';
+      }).join('<br>');
       html += '<div class="summary-item"><div><div class="summary-item-name">'+p.name+'</div>'
-        +'<div class="summary-item-detail">'+detail+'</div></div>'
-        +'<span class="summary-item-qty">'+s.qty+' '+p.unit+'</span></div>';
+        +'<div class="summary-item-detail">'+details+'</div></div>'
+        +'<span class="summary-item-qty">'+totalQty+' '+p.unit+'</span></div>';
     }
   });
 
@@ -624,7 +690,9 @@ function buildOrderText() {
   var datum   = new Date().toLocaleDateString('nl-NL',{day:'2-digit',month:'long',year:'numeric'});
   var sep     = '--------------------------------------------------';
   var hasItems = false;
-  var txt = 'BESTELLING STORAX B.V.\nDatum:   '+datum+'\nProject: '+project+'\n\nPRODUCTEN\n'+sep+'\n';
+  var uur = new Date().getHours();
+  var aanhef = uur < 12 ? 'Goedemorgen,' : 'Goedemiddag,';
+  var txt = aanhef+'\n\nGraag onderstaande artikelen leveren op ons vaste afleveradres.\n\nProject: '+project+'\n\nPRODUCTEN\n'+sep+'\n';
 
   PRODUCTS.forEach(function(p) {
     var s = state[p.id];
@@ -635,17 +703,18 @@ function buildOrderText() {
       txt += p.name+' ('+p.type+') - '+totalQty+' platen totaal\n';
       s.rows.forEach(function(row, i) {
         var sz = getPlateRowSize(p.id,row);
-        txt += '  Plaat '+(i+1)+':  '+row.qty+'x  '+sz+'  |  '+(row.color||'geen kleur')+'  |  '+(row.rand||'Geen afwerking')+'\n';
+        txt += '  '+row.qty+'x  '+sz+'  |  '+(row.color||'geen kleur')+'  |  '+(row.rand||'Geen afwerking')+'\n';
       });
       txt += '\n';
     } else {
-      if (!s.qty) return;
+      if (!s.rows.length) return;
       hasItems = true;
-      txt += p.name+' ('+p.type+')\n';
-      txt += '  Aantal:   '+s.qty+' '+p.unit+'\n';
-      txt += '  Afmeting: '+getProfileSizeDisplay(p.id)+'\n';
-      if (s.color) txt += '  Kleur:    '+s.color+'\n';
-      if (s.rand)  txt += '  Rand:     '+s.rand+'\n';
+      var totalQty = s.rows.reduce(function(a,r){return a+r.qty;},0);
+      txt += p.name+' ('+p.type+') - '+totalQty+' '+p.unit+' totaal\n';
+      s.rows.forEach(function(row,i){
+        var sz = row.size==='Op maat' ? (row.customSize ? row.customSize+' mm (maatwerk)' : 'Op maat') : row.size;
+        txt += '  '+row.qty+'x  '+sz+'  |  '+(row.color||'geen kleur')+'\n';
+      });
       txt += '\n';
     }
   });
@@ -660,8 +729,7 @@ function openModal() {
   var txt = buildOrderText();
   if (!txt) { showToast('Voeg eerst producten toe'); return; }
   document.getElementById('modalContent').textContent = txt;
-  document.getElementById('emailBtn').href = 'mailto:storax@storax.nl?subject='
-    +encodeURIComponent('Bestelling Acrovyn / Muurbescherming')+'&body='+encodeURIComponent(txt);
+
   document.getElementById('modalOverlay').classList.add('open');
 }
 function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
@@ -674,6 +742,45 @@ function showToast(msg){ var t=document.getElementById('toast'); t.textContent=m
 
 document.getElementById('summaryDate').textContent = new Date().toLocaleDateString('nl-NL');
 document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// ── Pin ───────────────────────────────────────────────────────────────────
+var PIN = '0000';
+var pinEntry = '';
+
+function pinPress(d) {
+  if (pinEntry.length >= 4) return;
+  pinEntry += d;
+  document.getElementById('dot'+(pinEntry.length-1)).style.background = 'var(--accent)';
+  document.getElementById('dot'+(pinEntry.length-1)).style.borderColor = 'var(--accent)';
+  if (pinEntry.length === 4) {
+    setTimeout(function() {
+      if (pinEntry === PIN) {
+        document.getElementById('pinScreen').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+      } else {
+        document.getElementById('pinError').textContent = 'Onjuiste pincode';
+        for (var i=0;i<4;i++) {
+          document.getElementById('dot'+i).style.background = '#ff4d4d';
+          document.getElementById('dot'+i).style.borderColor = '#ff4d4d';
+        }
+        setTimeout(function(){ pinEntry=''; for(var i=0;i<4;i++){ document.getElementById('dot'+i).style.background='none'; document.getElementById('dot'+i).style.borderColor='var(--border)'; } document.getElementById('pinError').textContent=''; },800);
+      }
+    }, 120);
+  }
+}
+
+function pinDel() {
+  if (!pinEntry.length) return;
+  pinEntry = pinEntry.slice(0,-1);
+  document.getElementById('dot'+pinEntry.length).style.background = 'none';
+  document.getElementById('dot'+pinEntry.length).style.borderColor = 'var(--border)';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('pinScreen').style.display === 'none') return;
+  if (e.key >= '0' && e.key <= '9') pinPress(e.key);
+  if (e.key === 'Backspace') pinDel();
+});
 
 render();
 </script>
